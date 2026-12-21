@@ -1,3 +1,6 @@
+// EEEE1027 PW1 - Group E2. Early version: drive forward for 10 s using delay(), then stop.
+// Pins: L298N IN1-IN4 = A1-A4, ENB = A5; LCD Keypad Shield LiquidCrystal(8,9,4,5,6,7).
+
 #include <LiquidCrystal.h>
 LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
 
@@ -19,7 +22,7 @@ void setup() {
 }
 
 void loop() {
-  // 前进
+  // Drive forward (both sides)
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, HIGH);
@@ -27,9 +30,9 @@ void loop() {
   lcd.clear();
   lcd.print("Moving 10s");
 
-  delay(10000);  // 跑10秒
+  delay(10000);  // run for 10 s
 
-  // 全部停机，原地停下！
+  // Stop all motors
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
@@ -37,5 +40,5 @@ void loop() {
   lcd.clear();
   lcd.print("Stopped");
   
-  while(1);  // 卡在停止状态，不再循环
+  while(1);  // stay stopped (do not repeat loop)
 }

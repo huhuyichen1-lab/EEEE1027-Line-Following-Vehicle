@@ -1,3 +1,7 @@
+// EEEE1027 PW1 - Group E2. Drive forward for about 10 s; elapsed time measured with millis()
+// and shown on the LCD in whole seconds; then all motors stop.
+// Pins: L298N IN1-IN4 = A1-A4, ENB = A5; LCD Keypad Shield LiquidCrystal(8,9,4,5,6,7).
+
 #include <LiquidCrystal.h>
 LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
 
@@ -19,7 +23,7 @@ void setup() {
   pinMode(ENB, OUTPUT);
   digitalWrite(ENB, HIGH);
 
-  // 你原本可以直行的配置！不要改！
+  // Pin levels that made the car drive straight (tested setting)
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
@@ -41,14 +45,14 @@ void loop() {
   }
   else
   {
-    // 时间到，全部停机
+    // Time is up: stop all motors
     digitalWrite(IN1, LOW);
     digitalWrite(IN2, LOW);
     digitalWrite(IN3, LOW);
     digitalWrite(IN4, LOW);
     lcd.clear();
     lcd.print("Stopped");
-    while(1); // 卡住，保持停止
+    while(1); // stay stopped
   }
   delay(100);
 }
